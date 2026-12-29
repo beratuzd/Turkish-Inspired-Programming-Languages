@@ -31,9 +31,23 @@ the core front-end components of a compiler.
 - Variable Declarations
 - Assignment Statements
 - Arithmetic Expressions
-- Conditional Statements (`if / else`)
-- Loop Structures (`while`)
-- Block Scope with Braces
+- Increment and Decrement (`++`, `--`)
+- Conditional Statements (`eger` / `yoksa`)
+- Loop Structures (`dongu` = while, `icin` = for)
+- Code Blocks with Braces
+- Comments (`//` and `/* */`)
+- Turkish Letters in Identifiers
+
+## Keywords
+| Keyword | Meaning |
+|---|---|
+| `degisken` | variable declaration |
+| `eger` / `yoksa` | if / else |
+| `dongu` | while |
+| `icin` | for |
+| `yazdir` | print |
+| `dogru` / `yanlis` | true / false |
+| `ve` / `veya` / `degil` | and / or / not (reserved, not used by the parser yet) |
 
 ## Project Structure
 ```text
@@ -49,27 +63,50 @@ tests/
  ├── ArithmeticExample.txt
  ├── ConditionalExample.txt
  ├── LoopExample.txt
- └── VariableDeclarationExample.txt
+ ├── VariableDeclarationExample.txt
+ ├── InvalidArithmeticExample.txt
+ ├── InvalidConditionalExample.txt
+ ├── InvalidLoopExample.txt
+ └── InvalidVariableDeclarationExample.txt
 ```
 
 ## Sample Programs
-Sample source codes are located in the `tests/` folder.
+Sample source codes are located in the `tests/` folder. The four `Invalid...` files contain
+errors on purpose, to show the lexical and syntax error messages.
 
 ## How to Run
+Requires JDK 21 or newer. Run these in the project folder:
+
 ```bash
-javac src/*.java
+javac -encoding UTF-8 src/*.java
 java -cp src Main
 ```
 
+Then choose a sample file by its number; `0` exits.
+
+If Turkish letters look wrong in the Windows terminal, run `chcp 65001` first.
+
 ## Example Syntax
 ```text
-tam x;
-x = 5 + 3;
+// Sum of the numbers from 1 to 5
+degisken toplam = 0;
+degisken i;
 
-eger (x > 5) {
-   yaz x;
+icin (i = 1; i <= 5; i++) {
+    toplam = toplam + i;
+}
+
+eger (toplam > 10) {
+    yazdir(toplam);
+} yoksa {
+    yazdir(0);
 }
 ```
+
+## Scope
+The project covers the front end only: it analyzes a program and reports errors, it does not
+execute it. The symbol table lists the identifiers that were found; undeclared or repeated
+variables are not reported.
 
 ## UML Architecture Diagram
 ```text
@@ -106,10 +143,10 @@ eger (x > 5) {
 ## Component Responsibilities
 - **Main.java** → Starts program execution and loads input files.
 - **Lexer.java** → Converts source code into tokens.
-- **Token.java** → Stores token type and value.
+- **Token.java** → Stores token type, value and line number.
 - **TokenType.java** → Defines all token categories using enum.
 - **Parser.java** → Validates syntax using Recursive Descent Parsing.
-- **SymbolTable.java** → Stores declared identifiers and metadata.
+- **SymbolTable.java** → Stores the keywords and the identifiers found in the source.
 
 
 ## Development Status

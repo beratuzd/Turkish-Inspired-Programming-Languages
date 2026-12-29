@@ -81,20 +81,18 @@ public class Main {
                 try (var inputStream =
                              Main.class.getClassLoader().getResourceAsStream(filePath)) {
 
-                    if (inputStream == null) {
-                        throw new IOException("Dosya bulunamadı.");
-                    }
+                    // Classpath'te yoksa çalışma klasöründen (proje kökü) oku
+                    byte[] bytes = inputStream != null
+                            ? inputStream.readAllBytes()
+                            : Files.readAllBytes(Paths.get(filePath));
 
-                    source = new String(
-                            inputStream.readAllBytes(),
-                            StandardCharsets.UTF_8
-                    );
+                    source = new String(bytes, StandardCharsets.UTF_8);
                 }
 
             } catch (IOException e) {
 
                 System.err.println("❌ HATA: Dosya okunamadı: " + filePath);
-                System.err.println("   → " + e.getMessage());
+                System.err.println("   → Programı proje klasöründen çalıştırdığınızdan emin olun.");
 
                 continue;
             }
